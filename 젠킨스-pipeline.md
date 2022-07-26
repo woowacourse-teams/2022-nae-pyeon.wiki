@@ -26,9 +26,9 @@ pipeline {
             steps{
                 sshagent(credentials: ['aws-naepyeon-key']) {
                     sh """
-                    echo 'PID=\$(pgrep -f naepyeon)\n\nif [ -n \$PID ]; then\n\tkill -9 \$PID\n\tsleep 5\nfi\n\nexport MYSQL_URL="jdbc:mysql://192.168.4.196:3306/naepyeon?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useUnicode=true"\nexport MYSQL_USERNAME="naepyeon"\nexport MYSQL_PASSWORD="naepyeon1!"\nexport JWT_SECRET_KEY="BB0A2611421F9DFB089CCFE5AAF3526F0239A58901EB56A48362C7DFF60F608864A4E8F54E2F8C08D06CDDE2475C26428292A131FC5920FC047C71A0216DD368"\nexport JWT_EXPIRE_LENGTH="3600000"\n\nnohup java -jar -Dspring.profiles.active=deploy naepyeon-0.0.1-SNAPSHOT.jar 2>&1 &' > /var/jenkins_home/deploy.sh
-                    scp /var/jenkins_home/deploy.sh ubuntu@192.168.4.92:/home/ubuntu
-                    scp /var/jenkins_home/workspace/naepyeon-pipeline/backend/build/libs/naepyeon-0.0.1-SNAPSHOT.jar ubuntu@192.168.4.92:/home/ubuntu
+                    echo '내용입력' > /var/jenkins_home/deploy.sh
+                    scp /var/jenkins_home/deploy.sh ubuntu@내편privateIP:/home/ubuntu
+                    scp /var/jenkins_home/workspace/naepyeon-pipeline/backend/build/libs/naepyeon-0.0.1-SNAPSHOT.jar ubuntu@내편privateIP:/home/ubuntu
                     """
                 }
             }
@@ -38,8 +38,8 @@ pipeline {
             steps{
                 sshagent(credentials: ['aws-naepyeon-key']) {
                     sh """
-                        ssh -o StrictHostKeyChecking=no ubuntu@192.168.4.92 chmod 777 ./deploy.sh
-                        ssh -o StrictHostKeyChecking=no ubuntu@192.168.4.92 ./deploy.sh &
+                        ssh -o StrictHostKeyChecking=no ubuntu@내편privateIP chmod 777 ./deploy.sh
+                        ssh -o StrictHostKeyChecking=no ubuntu@내편privateIP ./deploy.sh &
                     """
                 }
             }
@@ -87,9 +87,9 @@ stage('BE build'){
 steps{
     sshagent(credentials: ['aws-naepyeon-key']) {
         sh """
-	        echo 'PID=\$(pgrep -f naepyeon)\n\nif [ -n \$PID ]; then\n\tkill -9 \$PID\n\tsleep 5\nfi\n\nexport MYSQL_URL="jdbc:mysql://192.168.4.196:3306/naepyeon?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useUnicode=true"\nexport MYSQL_USERNAME="naepyeon"\nexport MYSQL_PASSWORD="naepyeon1!"\nexport JWT_SECRET_KEY="BB0A2611421F9DFB089CCFE5AAF3526F0239A58901EB56A48362C7DFF60F608864A4E8F54E2F8C08D06CDDE2475C26428292A131FC5920FC047C71A0216DD368"\nexport JWT_EXPIRE_LENGTH="3600000"\n\nnohup java -jar -Dspring.profiles.active=deploy naepyeon-0.0.1-SNAPSHOT.jar 2>&1 &' > /var/jenkins_home/deploy.sh
-	        scp /var/jenkins_home/deploy.sh ubuntu@192.168.4.92:/home/ubuntu
-	        scp /var/jenkins_home/workspace/naepyeon-pipeline/backend/build/libs/naepyeon-0.0.1-SNAPSHOT.jar ubuntu@192.168.4.92:/home/ubuntu
+	        echo '내용입력' > /var/jenkins_home/deploy.sh
+	        scp /var/jenkins_home/deploy.sh ubuntu@내편privateIP:/home/ubuntu
+	        scp /var/jenkins_home/workspace/naepyeon-pipeline/backend/build/libs/naepyeon-0.0.1-SNAPSHOT.jar ubuntu@내편privateIP:/home/ubuntu
         """
     }
 }
@@ -110,10 +110,10 @@ steps{
             sleep 5
     fi
     
-    export MYSQL_URL="jdbc:mysql://192.168.4.196:3306/naepyeon?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useUnicode=true"
-    export MYSQL_USERNAME="naepyeon"
-    export MYSQL_PASSWORD="naepyeon1!"
-    export JWT_SECRET_KEY="BB0A2611421F9DFB089CCFE5AAF3526F0239A58901EB56A48362C7DFF60F608864A4E8F54E2F8C08D06CDDE2475C26428292A131FC5920FC047C71A0216DD368"
+    export MYSQL_URL="DBURL"
+    export MYSQL_USERNAME="USERNAME"
+    export MYSQL_PASSWORD="PASSWORD"
+    export JWT_SECRET_KEY="KEY"
     export JWT_EXPIRE_LENGTH="3600000"
     
     nohup java -jar -Dspring.profiles.active=deploy naepyeon-0.0.1-SNAPSHOT.jar 2>&1 &
@@ -122,11 +122,6 @@ steps{
     - `“`를 사용하기 위해 `‘`로 감싼다.
     - `$`를 인식하기 위해선 `\$`를 사용한다.
     - `\n`를 사용하여 개행한다.
-    - 적용한 결과
-        
-        ```bash
-        echo 'PID=\$(pgrep -f naepyeon)\n\nif [ -n \$PID ]; then\n\tkill -9 \$PID\n\tsleep 5\nfi\n\nexport MYSQL_URL="jdbc:mysql://192.168.4.196:3306/naepyeon?serverTimezone=Asia/Seoul&characterEncoding=UTF-8&useUnicode=true"\nexport MYSQL_USERNAME="naepyeon"\nexport MYSQL_PASSWORD="naepyeon1!"\nexport JWT_SECRET_KEY="BB0A2611421F9DFB089CCFE5AAF3526F0239A58901EB56A48362C7DFF60F608864A4E8F54E2F8C08D06CDDE2475C26428292A131FC5920FC047C71A0216DD368"\nexport JWT_EXPIRE_LENGTH="3600000"\n\nnohup java -jar -Dspring.profiles.active=deploy naepyeon-0.0.1-SNAPSHOT.jar 2>&1 &' > /var/jenkins_home/deploy.sh
-        ```
         
 - scp
     - 파일을 전송한다.
@@ -140,8 +135,8 @@ stage('Execute deploy'){
     steps{
         sshagent(credentials: ['aws-naepyeon-key']) {
             sh """
-                ssh -o StrictHostKeyChecking=no ubuntu@192.168.4.92 chmod 777 ./deploy.sh
-                ssh -o StrictHostKeyChecking=no ubuntu@192.168.4.92 ./deploy.sh &
+                ssh -o StrictHostKeyChecking=no ubuntu@내편privateIP chmod 777 ./deploy.sh
+                ssh -o StrictHostKeyChecking=no ubuntu@내편privateIP ./deploy.sh &
             """
         }
     }
