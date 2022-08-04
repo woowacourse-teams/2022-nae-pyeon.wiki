@@ -150,15 +150,8 @@ void findByMemberIdAndPageRequest() {
 
 **참고로, 쿼리를 잘 살펴보면 Spring data jpa에서 limit과 offset을 활용하여 페이징 결과를 반환하는 것을 확인할 수 있는데, 실제로 데이터가 수천만개 ~ 수억개 이상이 되면 성능이 느리다고 한다.** (그보다 적은 개수를 반환하는 결과에는 크게 체감되지 않는다고 함.)
 
-no offset으로 쿼리튜닝을 하면 성능을 향상시킬 수 있다고 하는데, 해당 부분은 jojoldu님의 포스팅을 참고하자.
+no offset으로 쿼리튜닝을 하면 성능을 향상시킬 수 있다고 하는데, 해당 부분은 [jojoldu님의 포스팅](https://jojoldu.tistory.com/528)을 참고하자.
 
-[https://jojoldu.tistory.com/528](https://jojoldu.tistory.com/528)
-
- [1\. 페이징 성능 개선하기 - No Offset 사용하기
-
-일반적인 웹 서비스에서 페이징은 아주 흔하게 사용되는 기능입니다. 그래서 웹 백엔드 개발자분들은 기본적인 구현 방법을 다들 필수로 익히시는데요. 다만, 그렇게 기초적인 페이징 구현 방
-
-jojoldu.tistory.com](https://jojoldu.tistory.com/528)
 
 ---
 
