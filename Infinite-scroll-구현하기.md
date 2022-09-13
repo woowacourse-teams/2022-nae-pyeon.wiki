@@ -1,6 +1,6 @@
 # Intersection Observer
 
-Intersection Observer API는 타겟 요소와 상위 요소 또는 최상위 document 의 [[viewport](https://developer.mozilla.org/ko/docs/Glossary/Viewport)](https://developer.mozilla.org/ko/docs/Glossary/Viewport) 사이의 intersection 내의 변화를 비동기적으로 관찰하는 방법이다.
+Intersection Observer API는 타겟 요소와 상위 요소 또는 최상위 document 의 [viewport](https://developer.mozilla.org/ko/docs/Glossary/Viewport)사이의 intersection 내의 변화를 비동기적으로 관찰하는 방법이다.
 
 [https://developer.mozilla.org/ko/docs/Web/API/Intersection_Observer_API](https://developer.mozilla.org/ko/docs/Web/API/Intersection_Observer_API)
 
