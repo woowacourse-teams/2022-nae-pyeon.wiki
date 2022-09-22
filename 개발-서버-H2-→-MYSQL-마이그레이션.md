@@ -8,11 +8,15 @@
 ### 해결 방법
 
 1. 배포 서버는 MySQL을 사용중이므로 배포 서버의 ec2에서 AMI를 생성한다.
+
     a. 참고: [https://docs.aws.amazon.com/ko_kr/toolkit-for-visual-studio/latest/user-guide/tkv-create-ami-from-instance.html](https://docs.aws.amazon.com/ko_kr/toolkit-for-visual-studio/latest/user-guide/tkv-create-ami-from-instance.html)
 2. 개발 서버 DB ec2를 생성해서 배포 서버 AMI를 선택한다.
+
     a. 개발 서버 DB는 배포 서버 DB와 동일하게 변경됐지만, 아직 WAS와 연결되진 않았다.
 3. develop.yml을 MySQL로 변경한다.
+
     a. 참고: https://github.com/woowacourse-teams/2022-nae-pyeon/pull/457
+
 4. CD 툴 (Jenkins)에서 MySQL 환경변수를 export해주도록 세팅한다.
 
 ```java
