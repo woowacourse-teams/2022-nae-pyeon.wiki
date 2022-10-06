@@ -176,7 +176,7 @@ sudo systemctl start mysql
 ### 복제 계정 준비
 소스 서버에서 복제 계정을 준비해야 한다.
 ```sql
-CREATE USER 'repl_user'@'%' IDENTIFIED BY 'naepyeon1!';
+CREATE USER 'repl_user'@'%' IDENTIFIED BY 'password';
 GRANT REPLICATION SLAVE ON *.* TO 'repl_user'@'%';
 flush privileges;
 ```
@@ -210,7 +210,7 @@ CHANGE REPLICATION SOURCE TO
 SOURCE_HOST='192.168.4.8',
 SOURCE_PORT=3306,
 SOURCE_USER='repl_user',
-SOURCE_PASSWORD='naepyeon1!',
+SOURCE_PASSWORD='password',
 SOURCE_AUTO_POSITION=1,
 GET_SOURCE_PUBLIC_KEY=1;
 
@@ -220,7 +220,7 @@ CHANGE MASTER TO
 MASTER_HOST='',
 MASTER_PORT=3306,
 MASTER_USER='repl_user',
-MASTER_PASSWORD='naepyeon1!',
+MASTER_PASSWORD='password',
 MASTER_AUTO_POSITION=1,
 GET_MASTER_PUBLIC_KEY=1;
 
